@@ -1,20 +1,53 @@
 {
-  "name": "webapp",
-  "type": "module",
+  "name": "finance-buddy",
+  "version": "1.0.0",
+  "description": "Gamified financial literacy platform for Indian students",
+  "main": "dist/index.js",
   "scripts": {
     "dev": "vite",
+    "dev:sandbox": "wrangler pages dev dist --d1=finance-buddy-db --local --ip 0.0.0.0 --port 3000",
     "build": "vite build",
-    "preview": "wrangler pages dev",
-    "deploy": "npm run build && wrangler pages deploy",
-    "cf-typegen": "wrangler types --env-interface CloudflareBindings"
+    "preview": "wrangler pages dev dist",
+    "deploy": "npm run build && wrangler pages deploy dist",
+    "deploy:prod": "npm run build && wrangler pages deploy dist --project-name finance-buddy",
+    "cf-typegen": "wrangler types --env-interface CloudflareBindings",
+    "clean-port": "fuser -k 3000/tcp 2>/dev/null || true",
+    "test": "curl http://localhost:3000",
+    "db:create": "wrangler d1 create finance-buddy-db",
+    "db:migrate:local": "wrangler d1 migrations apply finance-buddy-db --local",
+    "db:migrate:prod": "wrangler d1 migrations apply finance-buddy-db",
+    "db:seed": "wrangler d1 execute finance-buddy-db --local --file=./seed.sql",
+    "db:reset": "rm -rf .wrangler/state/v3/d1 && npm run db:migrate:local && npm run db:seed",
+    "db:console:local": "wrangler d1 execute finance-buddy-db --local",
+    "db:console:prod": "wrangler d1 execute finance-buddy-db",
+    "git:init": "git init && git add . && git commit -m 'Initial commit'",
+    "git:commit": "git add . && git commit -m",
+    "git:status": "git status",
+    "git:log": "git log --oneline"
   },
   "dependencies": {
-    "hono": "^4.9.9"
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.8",
+    "bcryptjs": "^2.4.3",
+    "hono": "^4.6.14",
+    "jsonwebtoken": "^9.0.2",
+    "uuid": "^11.0.5"
   },
   "devDependencies": {
-    "@hono/vite-build": "^1.2.0",
-    "@hono/vite-dev-server": "^0.18.2",
-    "vite": "^6.3.5",
-    "wrangler": "^4.4.0"
-  }
+    "@cloudflare/workers-types": "^4.20241218.0",
+    "@hono/vite-cloudflare-pages": "^0.4.2",
+    "@types/node": "20.14.8",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5",
+    "wrangler": "^3.99.0"
+  },
+  "keywords": [
+    "financial-literacy",
+    "education",
+    "india",
+    "fintech",
+    "gamification"
+  ],
+  "author": "Finance Buddy Team",
+  "license": "MIT"
 }
