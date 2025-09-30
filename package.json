@@ -1,6 +1,7 @@
 {
   "name": "finance-buddy",
   "version": "1.0.0",
+  "type": "module",
   "description": "Gamified financial literacy platform for Indian students",
   "main": "dist/index.js",
   "scripts": {

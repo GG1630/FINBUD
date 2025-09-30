@@ -4,27 +4,16 @@
   "compatibility_date": "2024-01-01",
   "pages_build_output_dir": "./dist",
   "compatibility_flags": ["nodejs_compat"],
-  
-  // D1 Database for data storage
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "finance-buddy-db",
-      "database_id": "local-database-id"
-    }
-  ],
-  
-  // KV Namespace for sessions
-  "kv_namespaces": [
-    {
-      "binding": "SESSION_STORE",
-      "id": "local-session-store"
-    }
-  ],
 
   // Environment variables (use .dev.vars for local development)
   "vars": {
     "JWT_SECRET": "finance-buddy-secret-key-change-in-production",
     "ENVIRONMENT": "development"
   }
+  
+  // Note: D1 Database and KV Namespace configurations removed for initial deployment
+  // To add them back later:
+  // 1. Create D1 database: npx wrangler d1 create finance-buddy-db
+  // 2. Create KV namespace: npx wrangler kv:namespace create SESSION_STORE
+  // 3. Add the actual IDs from Cloudflare to this config
 }
